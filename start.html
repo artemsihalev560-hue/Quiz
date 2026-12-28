@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_quiz.css') }}">
+    <title>Викторина</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Выберите викторину:</h2>
+        <form method="post" action="index" class="form-quiz">
+            <div class="quiz">
+                <select name="quiz">
+                    {% for q_id, q_name in q_list %}
+                        <option value="{{ q_id }}">{{ q_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <input type="submit" value="Выбрать" class="btn">
+        </form>
+    </div>
+</body>
+</html>

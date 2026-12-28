@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_quiz.css') }}">
+    <title>Викторина</title>
+</head>
+<body>
+    <div class="container">
+        <h2>{{ question }}</h2>
+        <form method="post" action="test" class="form-quiz">
+            <input type="hidden" name="q_id" value="{{ quest_id }}">
+            <div class="radio-buttons">
+                {% for answer in answers_list %}
+                    <div class="form_radio_btn">
+                        <input id="radio{{ loop.index }}" type="radio" name="ans_text" value="{{ answer }}">
+                        <label for="radio{{ loop.index }}">{{ answer }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+            <input type="submit" value="Ответить" class="btn">
+        </form>
+    </div>
+</body>
+</html>

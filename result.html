@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_quiz.css') }}">
+    <title>Викторина</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Викторина завершена!</h2>
+        <p class="restext">Правильных ответов: {{ answers }} из {{ total }}</p>
+        <a href="/" class="list">На главную</a>
+    </div>
+</body>
+</html>
